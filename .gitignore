@@ -1,0 +1,6 @@
+data/processed/
+logs/
+_targets/
+*.rds
+external/
+external/

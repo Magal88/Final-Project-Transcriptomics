@@ -1,0 +1,8 @@
+"change","reason"
+"Dropped plotting sections","Plots use DESeq objects"
+"Commented out biocLite","Deprecated installer"
+"Removed DESeq","Removed from Bioconductor"
+"Fixed paths, skipped bottomly_id_table.txt","Local Windows paths; file not provided"
+"Defined bottomly.norm earlier","Used before being defined"
+"Replaced baySeq and EBSeq result extraction","Output format changed in new versions"
+"Simplified voom table","Fails with current limma"

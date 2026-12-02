@@ -1,0 +1,4 @@
+"sd","mean_abs_r","q95_abs_r","source"
+0.4,0.333,0.74,"Real data (DBA/2J, 11 samples)"
+0.306,0.25,0.586,"S1 independent NB (12 samples)"
+0.414,0.344,0.765,"S2 binomial thinning (10 samples)"
