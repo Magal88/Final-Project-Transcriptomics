@@ -139,8 +139,8 @@ run_noiseq <- function(counts, group, batch = NULL) {
   make_out(rownames(counts), NA, 1 - prob, simple_lfc(counts, group), prob)
 }
 
-# SAMseq (padj = SAM q-value for called genes, 1 otherwise; score = |statistic|)
-run_samseq <- function(counts, group, batch = NULL) {
+# SAMseq core (padj = SAM q-value for called genes, 1 otherwise; score = |statistic|)
+run_samseq_inner <- function(counts, group, batch = NULL) {
   g <- as.numeric(factor(group))
   invisible(capture.output(
     s <- samr::SAMseq(counts, g, resp.type = "Two class unpaired",
@@ -151,6 +151,22 @@ run_samseq <- function(counts, group, batch = NULL) {
   if (!is.null(tab) && nrow(tab) > 0) padj[tab[, "Gene ID"]] <- as.numeric(tab[, "q-value(%)"]) / 100
   score <- if (!is.null(s$samr.obj$tt)) abs(s$samr.obj$tt) else NA
   make_out(rownames(counts), NA, padj, simple_lfc(counts, group), score)
+}
+
+# SAMseq in a separate process with a time limit (a crash or hang only affects the child)
+run_samseq <- function(counts, group, batch = NULL, timeout = 900) {
+  storage.mode(counts) <- "double"
+  job <- parallel::mcparallel(run_samseq_inner(counts, group))
+  res <- parallel::mccollect(job, wait = FALSE, timeout = timeout)
+  if (is.null(res)) {
+    tools::pskill(job$pid)
+    parallel::mccollect(job, wait = FALSE)
+    stop("SAMseq timed out after ", timeout, " s")
+  }
+  res <- res[[1]]
+  if (is.null(res) || inherits(res, "try-error") || !is.data.frame(res))
+    stop("SAMseq crashed (segfault in samr::rankcol)")
+  res
 }
 
 # All methods, by name
