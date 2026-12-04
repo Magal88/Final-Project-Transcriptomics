@@ -1,0 +1,14 @@
+"method","calls_no_batch","calls_with_batch","overlap"
+"edgeR_exact",1239,1239,1239
+"edgeR_GLM",1288,2080,1288
+"edgeR_QL",1145,1905,1144
+"voom",1009,1775,1008
+"voom_QW",1372,1951,1342
+"DESeq2",1305,1943,1298
+"DESeq2_apeglm",1305,1943,1298
+"dearseq",1678,2730,1664
+"Wilcoxon",985,985,985
+"baySeq",526,518,500
+"EBSeq",710,710,710
+"NOISeq",304,304,304
+"SAMseq",1899,NA,0

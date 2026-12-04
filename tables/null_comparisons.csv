@@ -1,0 +1,13 @@
+"method","balanced_mean_FP","balanced_max_FP","confounded_FP"
+"edgeR_exact",0,0,2192
+"edgeR_GLM",0,0,2352
+"edgeR_QL",0,0,2143
+"voom",0,0,2082
+"voom_QW",0,0,3376
+"DESeq2",0,0,2425
+"DESeq2_apeglm",0,0,2425
+"dearseq",NA,-Inf,NA
+"Wilcoxon",0,0,0
+"EBSeq",9.55,10,1637
+"NOISeq",0.05,1,744
+"SAMseq",6.15,39,2992
