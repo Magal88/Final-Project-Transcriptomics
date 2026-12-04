@@ -14,9 +14,9 @@ cv <- aggregate(calls ~ method, data = x, FUN = function(v) sd(v) / mean(v))
 
 # Scale every metric from 0 (worst) to 1 (best)
 r01 <- function(v) (v - min(v)) / (max(v) - min(v))
-m$`FDR control` <- r01(-abs(m$FDR - 0.05))
-m$Power <- r01(m$TPR)
-m$AUROC <- r01(m$AUROC)
+m$`FDR control` <- pmax(0, 1 - pmax(m$FDR - 0.05, 0) / 0.10)
+m$Power <- m$TPR
+m$AUROC <- pmax(0, (m$AUROC - 0.5) / 0.5)
 m$Speed <- r01(-log10(m$seconds))
 m$Stability <- r01(-cv$calls[match(m$method, cv$method)])
 axes <- c("FDR control", "Power", "AUROC", "Speed", "Stability")
