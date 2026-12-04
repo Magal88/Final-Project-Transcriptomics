@@ -1,0 +1,25 @@
+# Table of the paper's eight methods
+
+base <- "/scratch/eisik.m/rnaseq-de-benchmark"
+setwd(base)
+
+methods_table <- data.frame(
+  Method = c("edgeR exact", "edgeR GLM", "DESeq2", "voom", "baySeq", "EBSeq", "NOISeq", "SAMseq"),
+  Type = c("Parametric", "Parametric", "Parametric", "Parametric",
+           "Bayesian", "Bayesian", "Non-parametric", "Non-parametric"),
+  Model = c("Negative binomial", "Negative binomial GLM", "Negative binomial GLM",
+            "Linear model on log-CPM", "Negative binomial", "Negative binomial",
+            "Data-adaptive noise distribution", "Ranks with resampling"),
+  Statistic = c("Exact test", "Likelihood ratio test", "Wald test", "Moderated t-test",
+                "Posterior probability", "Posterior probability", "Probability of DE",
+                "Wilcoxon-type statistic")
+)
+
+write.csv(methods_table, "tables/methods_characteristics.csv", row.names = FALSE)
+
+md <- c(paste("|", paste(names(methods_table), collapse = " | "), "|"),
+        paste("|", paste(rep("---", ncol(methods_table)), collapse = " | "), "|"),
+        apply(methods_table, 1, function(r) paste("|", paste(r, collapse = " | "), "|")))
+writeLines(md, "tables/methods_characteristics.md")
+
+print(methods_table)
