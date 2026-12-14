@@ -1,0 +1,5 @@
+"model","samples","coefficients","rank","full_rank","residual_df"
+"Unadjusted: ~ strain",21,2,2,TRUE,19
+"Adjusted: ~ batch + strain",21,4,4,TRUE,17
+"Interaction: ~ batch * strain",21,6,6,TRUE,15
+"Hypothetical perfect confounding",21,3,2,FALSE,19

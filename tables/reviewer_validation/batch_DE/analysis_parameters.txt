@@ -1,0 +1,11 @@
+Contrast: DBA/2J versus C57BL/6J
+Positive log2FC: higher expression in DBA/2J
+Gene filter: total raw counts >= 10
+Unadjusted design: ~ strain
+Adjusted design: ~ batch + strain
+Significance: BH-adjusted p-value <= 0.05
+DESeq2 independent filtering: TRUE
+DESeq2 Cook's distance handling: default
+edgeR and limma normalization: TMM
+Classical limma-voom retained for comparability
+Random seed: 6430
