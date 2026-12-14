@@ -1095,7 +1095,7 @@ write.csv(
 )
 
 writeLines(
-  capture.output(sessionInfo()),
+  trimws(capture.output(sessionInfo()), which = "right"),
   file.path(table_dir, "sessionInfo.txt")
 )
 
@@ -1172,4 +1172,3 @@ cat("\n===== BATCH DIAGNOSTICS COMPLETED =====\n")
 
 cat("Tables:", table_dir, "\n")
 cat("Figures:", figure_dir, "\n")
-
