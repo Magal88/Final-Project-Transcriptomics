@@ -823,10 +823,39 @@ process_dataset <- function(i) {
       error = outcome$error
     )
 
-    metric_list[[method]] <- bind_cols(
-      base,
-      outcome$evaluation
-    )
+    if (outcome$status == "success") {
+      metric_list[[method]] <- bind_cols(
+        base,
+        outcome$evaluation
+      )
+    } else {
+      na_metrics <- data.frame(
+        genes_generated = NA_integer_,
+        genes_retained = NA_integer_,
+        DE_injected = NA_integer_,
+        DE_retained = NA_integer_,
+        DE_removed = NA_integer_,
+        genes_tested = NA_integer_,
+        genes_eligible = NA_integer_,
+        unavailable_pvalues = NA_integer_,
+        unavailable_padj = NA_integer_,
+        calls = NA_integer_,
+        TP = NA_integer_,
+        FP = NA_integer_,
+        FDP = NA_real_,
+        TPR_conditional = NA_real_,
+        TPR_overall = NA_real_,
+        filtering_loss = NA_real_,
+        precision = NA_real_,
+        FPR_conditional = NA_real_,
+        AUROC = NA_real_,
+        zero_discoveries = NA
+      )
+      metric_list[[method]] <- bind_cols(
+        base,
+        na_metrics
+      )
+    }
 
     gene_results[method] <- list(outcome$result)
   }
@@ -1139,8 +1168,16 @@ pooled <- delta_summary %>%
       paired_datasets = sum(z$available),
       mean_difference = mu,
       stratified_mcse = se,
-      ci_lower = max(-1, mu - 1.96 * se),
-      ci_upper = min(1, mu + 1.96 * se)
+      ci_lower = if (is.finite(se) && is.finite(mu)) {
+        max(-1, mu - 1.96 * se)
+      } else {
+        NA_real_
+      },
+      ci_upper = if (is.finite(se) && is.finite(mu)) {
+        min(1, mu + 1.96 * se)
+      } else {
+        NA_real_
+      }
     )
   }) %>%
   ungroup()
@@ -1703,4 +1740,3 @@ cat("\n===== SCRIPT 27B COMPLETED =====\n")
 if (mode == "smoke") {
   cat("SMOKE TEST ONLY: Do not interpret as production evidence.\n")
 }
-
