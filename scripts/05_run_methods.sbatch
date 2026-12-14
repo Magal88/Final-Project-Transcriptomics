@@ -1,4 +1,14 @@
 #!/bin/bash
+# === BINF-6430 ACADEMIC HEADER BEGIN ===
+# Project     : RNA-seq Differential Expression Methods Benchmark
+# Course      : BINF-6430 - Transcriptomics
+# Authors     : Magali Eisik and Md Tariqul Islam
+# University  : Northeastern University
+# Department  : Bioinformatics Department
+# Date        : Dec 13, 2026
+# Repository  : https://github.com/mtariqi/Final-Project-Transcriptomics
+# Script      : 05_run_methods.sbatch
+# === BINF-6430 ACADEMIC HEADER END ===
 #SBATCH --job-name=sim_methods
 #SBATCH --partition=short
 #SBATCH --array=1-750%60

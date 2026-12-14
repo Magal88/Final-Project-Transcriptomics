@@ -1,4 +1,14 @@
 #!/usr/bin/env Rscript
+# === BINF-6430 ACADEMIC HEADER BEGIN ===
+# Project     : RNA-seq Differential Expression Methods Benchmark
+# Course      : BINF-6430 - Transcriptomics
+# Authors     : Magali Eisik and Md Tariqul Islam
+# University  : Northeastern University
+# Department  : Bioinformatics Department
+# Date        : Dec 13, 2026
+# Repository  : https://github.com/mtariqi/Final-Project-Transcriptomics
+# Script      : 00_install_local_environment.R
+# === BINF-6430 ACADEMIC HEADER END ===
 
 options(
   repos = c(CRAN = "https://cloud.r-project.org"),

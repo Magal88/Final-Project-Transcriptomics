@@ -5,3 +5,5 @@ _targets/
 external/
 external/
 backups/
+__pycache__/
+*.pyc

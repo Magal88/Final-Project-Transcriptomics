@@ -1,4 +1,14 @@
 #!/usr/bin/env Rscript
+# === BINF-6430 ACADEMIC HEADER BEGIN ===
+# Project     : RNA-seq Differential Expression Methods Benchmark
+# Course      : BINF-6430 - Transcriptomics
+# Authors     : Magali Eisik and Md Tariqul Islam
+# University  : Northeastern University
+# Department  : Bioinformatics Department
+# Date        : Dec 13, 2026
+# Repository  : https://github.com/mtariqi/Final-Project-Transcriptomics
+# Script      : 16_reviewer_validation.R
+# === BINF-6430 ACADEMIC HEADER END ===
 # Reviewer validation: run AFTER the existing simulations, without rerunning DE.
 # Usage: Rscript scripts/16_reviewer_validation.R [project_root]
 args <- commandArgs(trailingOnly=TRUE)

@@ -1,4 +1,14 @@
 #!/usr/bin/env bash
+# === BINF-6430 ACADEMIC HEADER BEGIN ===
+# Project     : RNA-seq Differential Expression Methods Benchmark
+# Course      : BINF-6430 - Transcriptomics
+# Authors     : Magali Eisik and Md Tariqul Islam
+# University  : Northeastern University
+# Department  : Bioinformatics Department
+# Date        : Dec 13, 2026
+# Repository  : https://github.com/mtariqi/Final-Project-Transcriptomics
+# Script      : 00_activate_local_environment.sh
+# === BINF-6430 ACADEMIC HEADER END ===
 
 PROJECT_ROOT="$HOME/Bioinformatics/BINF-6430/Final-Project-Transcriptomics"
 

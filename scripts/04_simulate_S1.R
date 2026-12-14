@@ -1,3 +1,13 @@
+# === BINF-6430 ACADEMIC HEADER BEGIN ===
+# Project     : RNA-seq Differential Expression Methods Benchmark
+# Course      : BINF-6430 - Transcriptomics
+# Authors     : Magali Eisik and Md Tariqul Islam
+# University  : Northeastern University
+# Department  : Bioinformatics Department
+# Date        : Dec 13, 2026
+# Repository  : https://github.com/mtariqi/Final-Project-Transcriptomics
+# Script      : 04_simulate_S1.R
+# === BINF-6430 ACADEMIC HEADER END ===
 # S1: paper-style negative binomial simulation (independent genes)
 # Means and dispersions estimated from Bottomly (DBA/2J samples only)
 
