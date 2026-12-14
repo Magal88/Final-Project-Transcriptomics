@@ -5,7 +5,7 @@
 # Authors     : Magali Eisik and Md Tariqul Islam
 # University  : Northeastern University
 # Department  : Bioinformatics Department
-# Date        : Dec 14, 2026
+# Date        : Dec 13, 2026
 # Repository  : https://github.com/mtariqi/Final-Project-Transcriptomics
 # Script      : 21_simulation_inventory_and_validation.R
 # === BINF-6430 ACADEMIC HEADER END ===
@@ -448,6 +448,81 @@ stopifnot(
   ncol(counts) == 21L
 )
 
+
+# Standardize original Bottomly strain labels.
+# Preserve the original phenotype data.
+
+strain_original <- trimws(as.character(pheno$strain))
+
+strain_map <- c(
+  "B6" = "B6",
+  "C57BL/6J" = "B6",
+  "C57BL6J" = "B6",
+  "C57BL.6J" = "B6",
+  "D2" = "D2",
+  "DBA/2J" = "D2",
+  "DBA2J" = "D2",
+  "DBA.2J" = "D2"
+)
+
+strain_standardized <- unname(
+  strain_map[strain_original]
+)
+
+if (anyNA(strain_standardized)) {
+  stop(
+    "Unrecognized strain labels: ",
+    paste(
+      unique(strain_original[is.na(strain_standardized)]),
+      collapse = ", "
+    )
+  )
+}
+
+strain_standardized <- factor(
+  strain_standardized,
+  levels = c("B6", "D2")
+)
+
+strain_counts <- table(strain_standardized)
+
+stopifnot(
+  sum(strain_counts) == ncol(counts),
+  unname(strain_counts["B6"]) == 10L,
+  unname(strain_counts["D2"]) == 11L
+)
+
+strain_mapping <- data.frame(
+  sample = rownames(pheno),
+  original_strain = strain_original,
+  standardized_strain = strain_standardized,
+  batch = pheno$experiment.number
+)
+
+write.csv(
+  strain_mapping,
+  file.path(output_dir, "bottomly_strain_mapping.csv"),
+  row.names = FALSE
+)
+
+strain_batch <- as.data.frame.matrix(
+  table(
+    strain_standardized,
+    pheno$experiment.number
+  )
+)
+
+write.csv(
+  strain_batch,
+  file.path(output_dir, "bottomly_strain_by_batch.csv")
+)
+
+cat("\n===== VALIDATED STRAIN DISTRIBUTION =====\n")
+print(strain_counts)
+
+cat("\n===== VALIDATED STRAIN BY BATCH =====\n")
+print(strain_batch)
+
 input_summary <- data.frame(
   metric = c(
     "Genes",
@@ -461,8 +536,8 @@ input_summary <- data.frame(
   value = c(
     nrow(counts),
     ncol(counts),
-    sum(pheno$strain == "B6"),
-    sum(pheno$strain == "D2"),
+    sum(strain_standardized == "B6"),
+    sum(strain_standardized == "D2"),
     length(unique(pheno$experiment.number)),
     min(rowSums(counts)),
     sum(is.na(counts))
