@@ -1,0 +1,7 @@
+Primary inference: default DESeq2 Wald tests, alpha 0.05, D2 versus B6.
+No Cook filtering is sensitivity only; does not reverse any replacement during fitting.
+Raw maximum Cook distances are descriptive, not exact internal exclusion rules.
+Wald decomposition is signed, order-dependent and descriptive.
+Finite SE comparisons include genes unavailable for significance testing.
+Reduced SE does not establish accuracy.
+Script 18 check compares counts only.
