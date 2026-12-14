@@ -1,0 +1,11 @@
+Execution date: 2026-12-14 16:18:42.451004
+R version: R version 4.6.2 (2026-10-29)
+Platform: x86_64-pc-linux-gnu
+Historical result directory: data/processed/results_sim
+Random seed: 6430
+OMP_NUM_THREADS: 1
+OPENBLAS_NUM_THREADS: 1
+MKL_NUM_THREADS: 1
+Historical HPC results are distinct from new local simulations.
+Scenario coverage does not establish exact replicate identity.
+Summary tables cannot replace replicate-level uncertainty analysis.
