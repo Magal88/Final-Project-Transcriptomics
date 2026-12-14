@@ -1,0 +1,18 @@
+Execution date: 2026-12-14 17:17:59.555537
+Mode: production
+Replicates per scenario: 50
+S1 calibration MD5: 6645afbb5e5b0615bd7d1e6e34c7eac6
+S2 calibration MD5: 609e8244fbb88dd17ff02234b6ff22e1
+Generator MD5: b9f60367d04f9f7f90830db83e352315
+S1 genes per dataset: 10000
+S1 dispersion: intercept-only robust edgeR
+S1 effect size: balanced log2FC +/-1
+S1 effective library sizes: empirical sampling
+S2 sample selection: without replacement
+S2 effect sizes: Normal(0, 0.8^2)
+S2 treatment assignment: randomized
+S2 differential expression: binomial thinning
+Common analysis filter: total count >= 10
+Pre-analysis truth retained in dataset objects
+S2 injected effects are not complete biological truth
+Original HPC outputs remain separate
