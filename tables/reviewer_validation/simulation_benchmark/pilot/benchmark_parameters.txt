@@ -1,0 +1,20 @@
+Execution date: 2026-12-14 16:38:50.767942
+Mode: pilot
+Workers: 2
+Datasets attempted: 75
+Script MD5: 6d6ba3742d536515ad61f43c151a195f
+Nominal FDR: 0.05
+Primary design: ~ group
+Contrast: Treatment versus Control
+Common filter: total count >= 10
+DESeq2: default Cook filtering and independent filtering
+edgeR and limma: TMM normalization
+Multiple testing: Benjamini-Hochberg
+FDP = 0 when no discoveries
+Conditional power denominator: retained DE genes
+Overall power denominator: all injected DE genes
+AUROC: finite raw p-values only
+Failed method evaluations are not assigned FDP = 0
+S2 truth refers to injected effects
+Pilot summaries are descriptive, not final inference
+Original HPC results remain separate
