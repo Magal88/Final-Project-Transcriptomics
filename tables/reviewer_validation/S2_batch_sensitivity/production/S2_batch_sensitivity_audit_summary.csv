@@ -1,0 +1,16 @@
+"metric","value"
+"S2_datasets_audited",300
+"eligible_datasets",288
+"rank_deficient_datasets",12
+"other_excluded_datasets",0
+"selected_datasets",288
+"attempted_adjusted_evaluations",1152
+"successful_adjusted_evaluations",1152
+"failed_adjusted_evaluations",0
+"reused_dataset_checkpoints",0
+"zero_discovery_evaluations",0
+"evaluations_with_warnings",0
+"paired_datasets_any_FDP_gt_050_before",10
+"paired_datasets_any_FDP_gt_050_after",9
+"paired_datasets_all_FDP_gt_050_before",5
+"paired_datasets_all_FDP_gt_050_after",2

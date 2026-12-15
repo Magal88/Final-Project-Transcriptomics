@@ -185,7 +185,7 @@ stopifnot(
   !anyDuplicated(manifest$dataset),
   !anyDuplicated(diagnostics$dataset),
   !anyDuplicated(original[, c("dataset", "method")]),
-  all(manifest$status == "success"),
+  all(manifest$status %in% c("generated", "reused")),
   all(original$status == "success"),
   all(original$cutoff == alpha),
   all(file.exists(manifest$file)),

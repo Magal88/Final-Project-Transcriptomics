@@ -1,0 +1,12 @@
+mode = production
+workers = 4
+alpha = 0.05
+model = ~ batch + group
+common_filter = rowSums(counts) >= 10
+primary_endpoint = adjusted FDP minus unadjusted FDP
+pooled_weights = equal across six eligible scenarios
+AUROC = finite raw-p-value universe
+rank_deficient_designs = excluded and reported
+truth = injected differential expression
+smoke_results = computational validation only
+checkpoint_reuse = compatible successful checkpoints
