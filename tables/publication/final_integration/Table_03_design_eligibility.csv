@@ -1,0 +1,10 @@
+n,prop_de,eligibility,datasets
+3,0.05,eligible,44
+3,0.05,rank_deficient,6
+3,0.1,eligible,48
+3,0.1,rank_deficient,2
+3,0.25,eligible,46
+3,0.25,rank_deficient,4
+5,0.05,eligible,50
+5,0.1,eligible,50
+5,0.25,eligible,50
