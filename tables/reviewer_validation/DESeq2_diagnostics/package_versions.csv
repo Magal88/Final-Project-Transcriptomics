@@ -1,0 +1,4 @@
+"package","version"
+"DESeq2","1.54.1"
+"BiocParallel","1.48.0"
+"ggplot2","4.0.5"

@@ -1,0 +1,15 @@
+"metric","value"
+"Input genes",11870
+"Biological samples",21
+"Sequencing batches",3
+"Median partial batch R2",0.249851767101817
+"Genes with exploratory batch FDR <= 0.05",3949
+"Median adjusted/unadjusted residual variance",0.838400966180322
+"Percent genes with reduced residual variance",73.9932603201348
+"Median adjusted/unadjusted voom SE",0.890096941542608
+"Percent genes with reduced voom SE",87.87700084246
+"Median percent change in voom SE",-10.9903058457392
+"Unadjusted voom discoveries",1017
+"Adjusted voom discoveries",1785
+"Pearson log2FC correlation",0.994543808430005
+"Spearman log2FC correlation",0.989495441103471

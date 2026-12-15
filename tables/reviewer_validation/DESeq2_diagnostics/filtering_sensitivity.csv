@@ -1,0 +1,7 @@
+"model","setting","input_genes","available_pvalues","unavailable_pvalues","eligible_genes","significant_genes"
+"Unadjusted","Default",11870,11870,0,11409,1311
+"Unadjusted","No independent filtering",11870,11870,0,11870,1286
+"Unadjusted","No IF or Cook filtering",11870,11870,0,11870,1286
+"Adjusted","Default",11870,11867,3,11636,1943
+"Adjusted","No independent filtering",11870,11867,3,11867,1936
+"Adjusted","No IF or Cook filtering",11870,11870,0,11870,1936

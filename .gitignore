@@ -4,3 +4,10 @@ _targets/
 *.rds
 external/
 external/
+backups/
+__pycache__/
+*.pyc
+
+# Script 27B non-production smoke-test results
+/figures/reviewer_validation/S2_batch_sensitivity/smoke/
+/tables/reviewer_validation/S2_batch_sensitivity/smoke/

@@ -1,0 +1,18 @@
+{
+  "audit_status": "PASS",
+  "original_datasets": 750,
+  "original_evaluations": 3000,
+  "adjusted_evaluations": 1152,
+  "total_evaluations": 4152,
+  "paired_S2_eligible_datasets": 288,
+  "S2_rank_deficient": 12,
+  "method_level_extreme_before": 31,
+  "method_level_extreme_after": 17,
+  "primary_pooled_weighting": "equal_scenario",
+  "limitations": [
+    "Injected truth may not represent all baseline biology.",
+    "Monte Carlo intervals are conditional on simulation design.",
+    "Reported intervals are nominal, not multiplicity-adjusted.",
+    "No new model fitting was performed."
+  ]
+}

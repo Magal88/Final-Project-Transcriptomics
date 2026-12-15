@@ -1,0 +1,15 @@
+"metric","observed","expected","passed"
+"S1_datasets_any_extreme",0,0,TRUE
+"S2_datasets_any_extreme",22,22,TRUE
+"S2_datasets_all_extreme",11,11,TRUE
+"excluded_datasets_any_extreme",12,12,TRUE
+"paired_any_before",10,10,TRUE
+"paired_any_after",9,9,TRUE
+"paired_all_before",5,5,TRUE
+"paired_all_after",2,2,TRUE
+"resolved",7,7,TRUE
+"new",6,6,TRUE
+"persistent",3,3,TRUE
+"neither",272,272,TRUE
+"method_events_before",31,31,TRUE
+"method_events_after",17,17,TRUE

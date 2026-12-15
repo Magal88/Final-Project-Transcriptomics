@@ -1,0 +1,16 @@
+Execution date: 2026-12-14 16:28:08.927037
+Simulation version: Local extension v2
+Calibration strain: DBA/2J
+Calibration seed: 6430
+D2 calibration filter: total count >= 10
+Normalization: TMM
+Dispersion estimation: edgeR estimateDisp
+Robust estimation: TRUE
+Primary S1 model: intercept only
+Sensitivity S1 model: batch adjusted
+S2 retains full D2 count matrix and metadata
+Historical HPC simulation files are not modified
+New calibration is not exact historical reproduction
+OMP_NUM_THREADS: 1
+OPENBLAS_NUM_THREADS: 1
+MKL_NUM_THREADS: 1

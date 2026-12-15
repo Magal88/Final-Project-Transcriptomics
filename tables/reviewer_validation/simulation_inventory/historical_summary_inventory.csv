@@ -1,0 +1,5 @@
+"file","available","bytes","readable","rows","columns","md5","error"
+"tables/fdr_barplot_S1.csv",TRUE,1259,TRUE,24,5,"5f69bff164f16eecb6ee41009fc6f31f",""
+"tables/paper_methods_FDR_TPR.csv",TRUE,698,TRUE,24,5,"1f78c35f1bacd7e61457eaba5c4e85c8",""
+"tables/sim_A4_raw_vs_TMM.csv",TRUE,1374,TRUE,30,6,"e9395d08c8107c1bcdd68402883662b2",""
+"tables/sim_summary_FDR05.csv",TRUE,16244,TRUE,195,11,"1db981ad0ce884ea79b31abc989ee2e2",""

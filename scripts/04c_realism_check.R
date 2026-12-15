@@ -1,3 +1,13 @@
+# === BINF-6430 ACADEMIC HEADER BEGIN ===
+# Project     : RNA-seq Differential Expression Methods Benchmark
+# Course      : BINF-6430 - Transcriptomics
+# Authors     : Magali Eisik and Md Tariqul Islam
+# University  : Northeastern University
+# Department  : Bioinformatics Department
+# Date        : Dec 13, 2026
+# Repository  : https://github.com/mtariqi/Final-Project-Transcriptomics
+# Script      : 04c_realism_check.R
+# === BINF-6430 ACADEMIC HEADER END ===
 # Realism check: gene-gene correlation in real data vs S1 and S2
 
 suppressPackageStartupMessages({ library(edgeR); library(ggplot2) })
