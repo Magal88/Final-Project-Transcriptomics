@@ -1,0 +1,4 @@
+"model","samples","columns","rank","residual_df","full_rank"
+"Strain only",21,2,2,19,TRUE
+"Batch + strain",21,4,4,17,TRUE
+"Batch x strain",21,6,6,15,TRUE

@@ -1,0 +1,13 @@
+"metric","value"
+"Datasets audited",750
+"Method evaluations independently checked",3000
+"S1 datasets",450
+"S2 datasets",300
+"Datasets with any FDP > 0.25",37
+"Datasets with any FDP > 0.50",22
+"Datasets with any FDP > 0.75",5
+"Datasets with multiple methods FDP > 0.50",19
+"Datasets with all four methods FDP > 0.50",11
+"Maximum observed FDP",0.908139142181695
+"S2 rank-deficient batch-adjusted designs",12
+"Real reference subsets",100

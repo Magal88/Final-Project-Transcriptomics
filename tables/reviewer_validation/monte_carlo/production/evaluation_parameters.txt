@@ -1,0 +1,18 @@
+Production datasets: 750
+Method evaluations: 3000
+Scenarios: 15
+Replicates per scenario: 50
+Nominal FDR: 0.05
+FDR estimated as mean replicate FDP
+Scenario intervals: approximate Student-t intervals
+Bounded metric intervals clipped to [0,1]
+Quantiles describe replicate distributions, not MC confidence intervals
+Pooled estimates: equally weighted fixed scenario mixture
+Pooled MCSE: stratified within-scenario uncertainty
+Paired comparisons matched by dataset identifier
+Paired p-values adjusted by BH within each metric
+Paired tests are exploratory simulation comparisons
+FDP exceedance frequency is not the FDR
+AUROC conditional on available raw p-values
+Pareto classifications use point estimates only
+Original HPC and independent local results remain separate

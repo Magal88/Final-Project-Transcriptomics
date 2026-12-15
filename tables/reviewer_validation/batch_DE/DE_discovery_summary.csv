@@ -1,0 +1,9 @@
+"method","model","input_genes","tested_genes","eligible_genes","unavailable_pvalues","unavailable_padj","significant","upregulated","downregulated"
+"DESeq2","Unadjusted",11870,11870,11409,0,461,1311,567,744
+"edgeR_GLM_LRT","Unadjusted",11870,11870,11870,0,0,1307,594,713
+"edgeR_QL","Unadjusted",11870,11870,11870,0,0,1145,506,639
+"limma_voom","Unadjusted",11870,11870,11870,0,0,1017,443,574
+"DESeq2","Adjusted",11870,11867,11636,3,234,1943,893,1050
+"edgeR_GLM_LRT","Adjusted",11870,11870,11870,0,0,2088,998,1090
+"edgeR_QL","Adjusted",11870,11870,11870,0,0,1908,904,1004
+"limma_voom","Adjusted",11870,11870,11870,0,0,1785,837,948

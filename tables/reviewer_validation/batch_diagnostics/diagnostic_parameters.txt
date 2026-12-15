@@ -1,0 +1,20 @@
+Authors: Magali Eisik and Md Tariqul Islam
+Northeastern University
+Bioinformatics Department
+Project header date: Dec 13, 2026
+Seed: 6430
+BH-adjusted significance threshold: 0.05
+Normalization: TMM
+LogCPM prior count: 2
+Unadjusted model: ~ strain
+Adjusted model: ~ batch + strain
+Contrast: DBA/2J versus C57BL/6J
+Batch removal used only for exploratory PCA.
+Differential expression uses original counts.
+PCA axes estimated separately before and after removal.
+Partial R2 uses nested unweighted logCPM models.
+Partial F-tests are exploratory batch association tests.
+Voom weights re-estimated separately for each design.
+Standard errors use moderated posterior variances.
+Reduced standard errors do not establish biological accuracy.
+No comprehensive gene-level ground truth is available.

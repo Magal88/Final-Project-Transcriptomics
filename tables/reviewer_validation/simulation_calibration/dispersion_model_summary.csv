@@ -1,0 +1,3 @@
+"model","common_dispersion","median_tagwise_dispersion","mean_tagwise_dispersion","median_BCV","elapsed_seconds"
+"Intercept only",0.0393351895485216,0.0427056836816232,0.0701336644065486,0.20665353537095,0.859
+"Batch adjusted",0.0187821547435003,0.0220773005809588,0.039484151066741,0.148584321449783,1.048

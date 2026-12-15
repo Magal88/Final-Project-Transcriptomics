@@ -1,0 +1,4 @@
+"gene","model","baseMean","default_pvalue","noIF_pvalue","noCook_pvalue","max_Cooks_distance","max_Cooks_sample","reference_cutoff","pvalue_restored_without_Cooks","classification"
+"ENSMUSG00000002831","Adjusted",73.5446298368693,NA,NA,0.189346356277557,4.90944399863255,"SRX033476",4.66896760195141,TRUE,"Cook-filter-sensitive"
+"ENSMUSG00000020469","Adjusted",1.34436509714697,NA,NA,0.761170601396662,7.58105651757622,"SRX033473",4.66896760195141,TRUE,"Cook-filter-sensitive"
+"ENSMUSG00000037727","Adjusted",9.40808710217275,NA,NA,0.0970011925634457,18.2739850472238,"SRX033491",4.66896760195141,TRUE,"Cook-filter-sensitive"

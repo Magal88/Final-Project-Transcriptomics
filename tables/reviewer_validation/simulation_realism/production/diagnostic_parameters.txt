@@ -1,0 +1,20 @@
+Execution date: 2026-12-14 18:27:19.059015
+Mode: production
+Datasets audited: 750
+No differential expression models refitted
+Common filter: total count >= 10
+Normalization: TMM logCPM, prior count 2
+Correlation: non-injected variable genes
+Maximum sampled genes per correlation audit: 500
+Residualization: intercept and treatment group
+Gaussian correlation reference is descriptive
+FDP independently recomputed from saved gene results
+Extreme FDP thresholds: descriptive, not hypothesis tests
+Exploratory associations calculated within scenarios
+No causal interpretation of baseline associations
+S2 truth represents injected effects
+Real reference subsets reuse the calibration source pool
+Real reference is not independent external validation
+S1 and S2 differ in effect-size distributions
+Correlation alone cannot explain simulator differences
+Original HPC results remain separate

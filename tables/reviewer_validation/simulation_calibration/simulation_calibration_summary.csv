@@ -1,0 +1,20 @@
+"metric","value"
+"Original Bottomly genes",11870
+"Original Bottomly samples",21
+"DBA/2J calibration samples",11
+"Calibration batches",3
+"Genes before D2 filtering",11870
+"Genes after D2 filtering",11294
+"Genes removed",576
+"Valid S1 calibration genes",11294
+"Invalid calibration genes",0
+"Reference effective library size",4580398.77495018
+"Median reference gene count",60.352522912071
+"Common dispersion intercept",0.0393351895485216
+"Common dispersion batch",0.0187821547435003
+"Median dispersion intercept",0.0427056836816232
+"Median dispersion batch",0.0220773005809588
+"Median batch/intercept dispersion ratio",0.579987396029151
+"Percent genes with reduced dispersion",99.5838498317691
+"Intercept residual df",10
+"Batch-adjusted residual df",8

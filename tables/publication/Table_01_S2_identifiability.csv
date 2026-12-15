@@ -1,0 +1,3 @@
+"batch_design_full_rank","datasets","design"
+FALSE,12,"Rank deficient"
+TRUE,288,"Full rank"

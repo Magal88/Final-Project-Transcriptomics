@@ -1,0 +1,18 @@
+"metric","value"
+"Expected S1 replicates",450
+"Expected S2 replicates",300
+"Expected total replicates",750
+"Available RDS files",0
+"Readable RDS files",0
+"Schema-valid RDS files",0
+"Files with duplicate dataset IDs",0
+"Unexpected scenario files",0
+"Unique valid datasets in expected scenarios",0
+"Expected scenarios",15
+"Scenarios with expected counts",0
+"Missing scenario slots",750
+"Excess scenario datasets",0
+"Historical summary tables available",4
+"Historical summary tables readable",4
+"Bottomly genes",11870
+"Bottomly biological samples",21

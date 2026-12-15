@@ -1,0 +1,18 @@
+"metric","value"
+"Input genes",11870
+"Biological samples",21
+"Missing p-values unadjusted",0
+"Missing p-values adjusted",3
+"Missing p-values restored without Cook filtering",3
+"Finite dispersion pairs",11870
+"Median adjusted/unadjusted dispersion",0.777088757126931
+"Percent genes with reduced dispersion",80.3791069924179
+"Finite Wald SE pairs",11870
+"Median adjusted/unadjusted Wald SE",0.932870956584869
+"Median percent change in Wald SE",-6.71290434151315
+"Percent genes with reduced Wald SE",77.1019376579612
+"Median absolute log2FC change",0.0183435495799938
+"Pearson log2FC correlation",0.992311320050441
+"Spearman log2FC correlation",0.989325866844219
+"Unadjusted discoveries",1311
+"Adjusted discoveries",1943
