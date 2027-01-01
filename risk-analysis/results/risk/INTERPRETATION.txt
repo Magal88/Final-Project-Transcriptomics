@@ -1,0 +1,5 @@
+Exploratory post hoc internal validation; no external cohort.
+Repeated CV iterations share datasets and are not independent confidence intervals.
+Oracle model uses injected truth labels and cannot be deployed on biological data.
+Risk-band method comparisons are descriptive and reuse outcomes; not independent tests.
+Figure 10B uses repeat-averaged OOF predictions, not a separate holdout.
