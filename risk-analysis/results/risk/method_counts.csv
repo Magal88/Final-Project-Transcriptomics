@@ -1,0 +1,13 @@
+"band","method","N","events"
+"low","DESeq2",205,0
+"moderate","DESeq2",83,10
+"high","DESeq2",12,9
+"low","edgeR_GLM_LRT",205,0
+"moderate","edgeR_GLM_LRT",83,10
+"high","edgeR_GLM_LRT",12,12
+"low","edgeR_QL",205,0
+"moderate","edgeR_QL",83,5
+"high","edgeR_QL",12,6
+"low","limma_voom",205,0
+"moderate","limma_voom",83,6
+"high","limma_voom",12,6

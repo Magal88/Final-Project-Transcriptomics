@@ -14,7 +14,7 @@
 [![Audit](https://img.shields.io/badge/Recorded%20audit-PASS-228833)](tables/reviewer_validation/final_audit/audit_summary.csv)
 [![Evaluations](https://img.shields.io/badge/Production%20evaluations-4152-123047)](reports/submission/FINAL_RESEARCH_SUMMARY.md)
 [![Paper](https://img.shields.io/badge/Original%20study-Li%20et%20al.%202022-555555)](https://doi.org/10.1371/journal.pone.0264246)
-
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25218835.svg)](https://doi.org/10.5281/zenodo.25218835)
 **Magali Eisik · Md Tariqul Islam**  
 Northeastern University | BINF-6430 Transcriptomics | Fall 2026  
 Instructor: Dr. Oyeronke Ayansola
@@ -23,6 +23,8 @@ Instructor: Dr. Oyeronke Ayansola
 
 > **Research status:** Production analyses, internal consistency audit and archive verification completed. Scientific review and independent clean-environment reproduction remain outstanding. Badges describe recorded results, not a live CI service.
 
+**Risk extension** · [Results](#s2-risk-analysis) · [Run the R code](#run-the-risk-analysis-in-r) · [Figures 8–10](#figure-8-probability-regression-tree) · [Reproduction checks](risk-analysis/audit.log)
+
 ## Contents
 
 - [Overview](#overview)
@@ -30,7 +32,10 @@ Instructor: Dr. Oyeronke Ayansola
 - [Data and experimental design](#data-and-experimental-design)
 - [Methods](#methods)
 - [Results](#results)
-- [Figure gallery](#figure-gallery)
+- [S2 risk analysis](#s2-risk-analysis)
+- [Run the risk analysis in R](#run-the-risk-analysis-in-r)
+- [Figures 1–10](#figure-gallery)
+- [Supplementary figures SF1–SF7](#supplementary-figures)
 - [Discussion](#discussion)
 - [Limitations](#limitations)
 - [Repository structure](#repository-structure)
@@ -219,69 +224,230 @@ Seven dataset-level events resolved, six appeared, three persisted and 272 remai
 
 [Paired extreme-event table](tables/publication/final_integration/Table_04_extreme_FDP_events.csv)
 
+## S2 risk analysis
+
+**Can batch allocation help identify simulated datasets with extreme false-discovery proportions?** Among 300 S2 datasets, 22 (7.3%) had FDP above 0.50 for at least one of four unadjusted methods. FDP counts discoveries outside the injected set. Pre-existing expression differences can contribute to this endpoint.
+
+Each dataset contributed one observation. Ten repeats of stratified five-fold cross-validation kept all four method evaluations together. Four inner folds selected tree complexity by Brier loss and the ridge penalty by binomial deviance using `lambda.1se`. The primary predictors were samples per group, batch total variation (TV) and full rank of the additive design. TV is half the sum of absolute differences between the groups’ batch proportions.
+
+| Model | Mean AUROC | Average precision | Brier score ↓ |
+|---|---:|---:|---:|
+| Training-fold prevalence | 0.474 | 0.070 | 0.0680 |
+| Depth-two probability regression tree | 0.864 | 0.255 | 0.0539 |
+| Tuned ridge logistic regression | 0.945 | 0.733 | 0.0330 |
+| Ridge with batch TV alone | 0.954 | 0.775 | 0.0342 |
+| Oracle sensitivity using injection labels | 0.970 | 0.833 | 0.0283 |
+
+Ridge reduced mean Brier loss by **51.5%** relative to training prevalence. TV alone ranked events slightly better. The prevalence score is constant within a fold but varies across folds, so its pooled AUROC can differ from 0.5. Repeat ranges describe split variability. All repeats reuse the same datasets.
+
+### What the alert bands captured
+
+| Mean held-out ridge prediction | Datasets with an event | Observed frequency | Mean prediction |
+|---|---:|---:|---:|
+| Below 5% | 0/205 | 0% | 3.1% |
+| 5% to below 15% | 10/83 | 12.0% | 7.7% |
+| At least 15% | 12/12 | 100% | 77.0% |
+
+The 15% alert identified exactly the 12 rank-deficient designs and missed all 10 full-rank events. The 5% threshold caught all 22 events with 73 false alerts. With only 22 events, the estimated calibration intercept and slope were unstable (ridge 7.34 and 3.85, tree −0.20 and 0.85). The highest band does not establish certainty on new datasets.
+
+The full-rank sensitivity retained ten events (AUROC 0.888, average precision 0.263). Six positive cases per inner training set triggered sparse-class warnings in `glmnet`. The oracle analysis uses unavailable truth labels. These internally cross-validated results support checking batch allocation and model rank. External validation is needed before using the bands to select methods or estimate biological error probabilities.
+
+[Model summary](risk-analysis/results/risk/summary.csv) · [Held-out predictions](risk-analysis/results/risk/primary_heldout.csv) · [Calibration](risk-analysis/results/risk/calibration.csv) · [Alerts](risk-analysis/results/risk/alerts.csv) · [Method comparisons](risk-analysis/results/risk/method_means.csv) · [Audit log](risk-analysis/audit.log)
+
+## Run the risk analysis in R
+
+From the repository root, use the bundled inputs to rerun the risk models without regenerating the original differential-expression fits. Run in a working copy because the script replaces generated files under `risk-analysis/results/risk/`.
+
+```bash
+cd risk-analysis
+sha256sum -c SHA256SUMS
+Rscript -e 'install.packages(c("rpart","glmnet"), repos="https://cloud.r-project.org")'
+Rscript scripts/07_risk_analysis.R
+Rscript scripts/audit.R
+cd ..
+```
+
+[Analysis code](risk-analysis/scripts/07_risk_analysis.R) · [Audit code](risk-analysis/scripts/audit.R) · [Input provenance](risk-analysis/README.md) · [R session](risk-analysis/results/risk/sessionInfo.txt) · [Figures 8–10 PDF](risk-analysis/results/risk/figures.pdf)
+
+The recorded run used R 4.5.0, rpart 4.1.24 and glmnet 4.1-8. The install command uses current packages. A fresh run reproduced all five held-out CSVs and the rendered figure pages. PDF metadata can change on regeneration. The original 53,976 benchmark checks and Zenodo archive predate this separate risk audit.
+
 ## Figure gallery
 
-The following images link directly to the production figures in this repository. Click the PDF links for vector versions. Figures 7 and 9 can serve as supplementary figures in the manuscript.
-
 ### Figure 1. Experimental design and batch identifiability
+
+![Experimental design and batch identifiability](figures/manuscript/Figure_01.png)
+
+Sample allocation, design rank and residual degrees of freedom.
+
+### Figure 2. Real-data batch adjustment
+
+![Real-data batch adjustment](figures/manuscript/Figure_02.png)
+
+Discovery counts, overlap and fold-change concordance. More discoveries alone cannot establish greater biological accuracy.
+
+### Figure 3. Comparative benchmark performance
+
+![Comparative benchmark performance](figures/manuscript/Figure_03.png)
+
+Pooled FDR, overall power, AUROC and runtime.
+
+### Figure 4. Simulation realism
+
+![Simulation realism](figures/manuscript/Figure_04.png)
+
+Library sizes, sparsity, residual dependence and injected effect sizes.
+
+### Figure 5. Extreme false discovery events
+
+![Extreme false discovery events](figures/manuscript/Figure_05.png)
+
+FDP distributions, exceedance rates and cross-method concordance.
+
+### Figure 6. Exploratory FDP associations
+
+![Exploratory FDP associations](figures/manuscript/Figure_06.png)
+
+Baseline expression and batch imbalance show associations with FDP. Causal effects remain unresolved.
+
+### Figure 7. Paired effects of batch adjustment
+
+![Paired effects of batch adjustment](figures/manuscript/Figure_07.png)
+
+Adjusted minus unadjusted estimates for 288 eligible S2 datasets.
+
+### Figure 8. Probability regression tree
+
+![Probability regression tree](figures/manuscript/Figure_08.png)
+
+Node proportions describe the 300 training datasets. They have no independent validation as probabilities. TV was the first split in 500 of 500 bootstrap fits.
+
+### Figure 9. Observed risk by allocation
+
+![Observed risk by allocation](figures/manuscript/Figure_09.png)
+
+TV bands use boundaries of one-third and two-thirds. Among full-rank designs with five samples per group, 3/5 high-TV datasets had an event (95% Wilson interval 23.1–88.2%) versus 2/88 at moderate TV (0.6–7.9%).
+
+### Figure 10. Discrimination and calibration
+
+![Discrimination and calibration](figures/manuscript/Figure_10.png)
+
+The curves use repeat-averaged predictions for each dataset. The performance table averages scores across repeats. The middle tree band contains one dataset.
+
+## Supplementary figures
+
+<details>
+<summary>SF1. Scenario-specific empirical FDR</summary>
+
+![Scenario-specific empirical FDR](figures/manuscript/SF1.png)
+
+</details>
+
+<details>
+<summary>SF2. Conditional detection power</summary>
+
+![Conditional detection power](figures/manuscript/SF2.png)
+
+</details>
+
+<details>
+<summary>SF3. Overall detection power</summary>
+
+![Overall detection power](figures/manuscript/SF3.png)
+
+</details>
+
+<details>
+<summary>SF4. Discrimination performance</summary>
+
+![Discrimination performance](figures/manuscript/SF4.png)
+
+</details>
+
+<details>
+<summary>SF5. Distribution of realized FDP</summary>
+
+![Distribution of realized FDP](figures/manuscript/SF5.png)
+
+</details>
+
+<details>
+<summary>SF6. FDR–power trade-off</summary>
+
+![FDR–power trade-off](figures/manuscript/SF6.png)
+
+</details>
+
+<details>
+<summary>SF7. Loss of injected genes during filtering</summary>
+
+![Loss of injected genes during filtering](figures/manuscript/SF7.png)
+
+</details>
+
+<details>
+<summary>Earlier production plots and PDF files (original numbering)</summary>
+
+#### Archive plot 1. Experimental design and batch identifiability
 
 [![Figure 1: Experimental design and batch identifiability](figures/publication/main/Figure_01_experimental_design.png)](figures/publication/main/Figure_01_experimental_design.pdf)
 
 *Sample allocation, design rank and residual degrees of freedom.* [PDF](figures/publication/main/Figure_01_experimental_design.pdf)
 
-### Figure 2. Real-data batch adjustment
+#### Archive plot 2. Real-data batch adjustment
 
 [![Figure 2: Real-data batch adjustment](figures/publication/main/Figure_02_batch_adjustment.png)](figures/publication/main/Figure_02_batch_adjustment.pdf)
 
 *Discovery counts, overlap and fold-change concordance; discovery counts are not biological accuracy.* [PDF](figures/publication/main/Figure_02_batch_adjustment.pdf)
 
-### Figure 3. Comparative benchmark performance
+#### Archive plot 3. Comparative benchmark performance
 
 [![Figure 3: Comparative benchmark performance](figures/publication/main/Figure_03_benchmark_performance.png)](figures/publication/main/Figure_03_benchmark_performance.pdf)
 
 *Pooled FDR, overall power, AUROC and runtime.* [PDF](figures/publication/main/Figure_03_benchmark_performance.pdf)
 
-### Figure 4. Simulation realism
+#### Archive plot 4. Simulation realism
 
 [![Figure 4: Simulation realism](figures/publication/main/Figure_04_simulation_realism.png)](figures/publication/main/Figure_04_simulation_realism.pdf)
 
 *Library sizes, sparsity, residual dependence and injected effect sizes.* [PDF](figures/publication/main/Figure_04_simulation_realism.pdf)
 
-### Figure 5. Extreme false discovery events
+#### Archive plot 5. Extreme false discovery events
 
 [![Figure 5: Extreme false discovery events](figures/publication/main/Figure_05_extreme_FDP.png)](figures/publication/main/Figure_05_extreme_FDP.pdf)
 
 *FDP distributions, exceedance rates and cross-method concordance.* [PDF](figures/publication/main/Figure_05_extreme_FDP.pdf)
 
-### Figure 6. Exploratory FDP associations
+#### Archive plot 6. Exploratory FDP associations
 
 [![Figure 6: Exploratory FDP associations](figures/publication/main/Figure_06_FDP_associations.png)](figures/publication/main/Figure_06_FDP_associations.pdf)
 
 *Baseline expression and batch imbalance; associations are not causal.* [PDF](figures/publication/main/Figure_06_FDP_associations.pdf)
 
-### Figure 7. Pooled benchmark estimates
+#### Archive plot 7. Pooled benchmark estimates
 
 [![Figure 7: Pooled benchmark estimates](figures/publication/final_integration/Figure_07_original_benchmark.png)](figures/publication/final_integration/Figure_07_original_benchmark.pdf)
 
 *Equal-scenario means and approximate 95% Monte Carlo intervals.* [PDF](figures/publication/final_integration/Figure_07_original_benchmark.pdf)
 
-### Figure 8. Paired batch-adjustment effects
+#### Archive plot 8. Paired batch-adjustment effects
 
 [![Figure 8: Paired batch-adjustment effects](figures/publication/final_integration/Figure_08_paired_batch_effects.png)](figures/publication/final_integration/Figure_08_paired_batch_effects.pdf)
 
 *Adjusted minus unadjusted FDR, power and AUROC.* [PDF](figures/publication/final_integration/Figure_08_paired_batch_effects.pdf)
 
-### Figure 9. Scenario-specific FDR differences
+#### Archive plot 9. Scenario-specific FDR differences
 
 [![Figure 9: Scenario-specific FDR differences](figures/publication/final_integration/Figure_09_scenario_FDR_heatmap.png)](figures/publication/final_integration/Figure_09_scenario_FDR_heatmap.pdf)
 
 *Positive values indicate higher empirical FDR after adjustment.* [PDF](figures/publication/final_integration/Figure_09_scenario_FDR_heatmap.pdf)
 
-### Figure 10. Paired extreme FDP events
+#### Archive plot 10. Paired extreme FDP events
 
 [![Figure 10: Paired extreme FDP events](figures/publication/final_integration/Figure_10_extreme_FDP_paired.png)](figures/publication/final_integration/Figure_10_extreme_FDP_paired.pdf)
 
 *Method-level events among 288 eligible datasets.* [PDF](figures/publication/final_integration/Figure_10_extreme_FDP_paired.pdf)
+
+</details>
 
 ## Discussion
 
@@ -307,16 +473,18 @@ Real-data batch adjustment reduces uncertainty and increases discovery counts. I
 ```text
 Final-Project-Transcriptomics/
 ├── README.md
+├── risk-analysis/                  # R code, inputs, held-out predictions and separate audit
 ├── config/                         # Local R configuration
 ├── data/raw/                       # Reference inputs (where available)
 ├── data/processed/                 # Generated datasets/checkpoints (local)
 ├── scripts/                        # Historical and extended workflows
 ├── docs/provenance/                # Audit and infrastructure notes
 ├── figures/
+│   ├── manuscript/                 # Figures 1–10 and SF1–SF7
 │   ├── reviewer_validation/       # Diagnostic plots
 │   └── publication/
 │       ├── main/                   # Figures 1–6
-│       └── final_integration/      # Figures 7–10
+│       └── final_integration/      # Earlier production plots
 ├── tables/
 │   ├── reviewer_validation/       # Production metrics and audit tables
 │   └── publication/               # Manuscript tables and manifests
@@ -467,7 +635,20 @@ This study extends RNA-seq method benchmarking by combining empirical simulation
 - Law, C. W., Chen, Y., Shi, W., & Smyth, G. K. (2014). voom: Precision weights unlock linear model analysis tools for RNA-seq read counts. *Genome Biology, 15*, R29. https://doi.org/10.1186/gb-2014-15-2-r29
 - Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society: Series B, 57*(1), 289–300. https://doi.org/10.1111/j.2517-6161.1995.tb02031.x
 
-Suggested project citation (course project, not a peer-reviewed publication): Eisik, M., & Islam, M. T. (2026). *Beyond independence: Reproduction and critical re-evaluation of RNA-seq differential expression methods under alternative simulation designs and batch confounding* [Course research project]. Northeastern University. https://github.com/mtariqi/Final-Project-Transcriptomics
+## Citation
+
+**Course project**  
+ Eisik, M., & Islam, M. T. (2026). *Beyond independence: Reproduction and critical re-evaluation of RNA-seq differential expression methods under alternative simulation designs and batch confounding* [Course research project]. Northeastern University. https://github.com/mtariqi/Final-Project-Transcriptomics
+
+**Archived research software**
+
+Eisik, M., & Islam, M. T. (2026).
+*Beyond independence: Reproduction and critical
+re-evaluation of RNA-seq differential expression methods
+under alternative simulation designs and batch confounding*
+(Version 1.0.1) [Computer software]. Zenodo.
+
+**DOI:** https://doi.org/10.5281/zenodo.25218835
 
 Author contributions and AI-use disclosure should be confirmed by both authors in the final manuscript. No new software license is asserted here; consult repository and source-data terms before redistribution.
 
