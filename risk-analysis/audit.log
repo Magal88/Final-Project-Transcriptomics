@@ -1,0 +1,24 @@
+above25 tree absolute metric differences 4.440892e-16 2.220446e-16 4.163336e-17 
+above25 ridge absolute metric differences 4.440892e-16 4.440892e-16 4.163336e-17 
+above25 base absolute metric differences 1.665335e-16 3.330669e-16 4.57967e-16 
+full_rank tree absolute metric differences 4.440892e-16 2.775558e-17 3.469447e-17 
+full_rank ridge absolute metric differences 2.220446e-16 5.551115e-17 6.938894e-18 
+full_rank base absolute metric differences 0 2.081668e-17 1.387779e-17 
+oracle tree absolute metric differences 2.220446e-16 5.551115e-17 1.387779e-17 
+oracle ridge absolute metric differences 2.220446e-16 3.330669e-16 1.040834e-17 
+oracle base absolute metric differences 0 1.387779e-17 1.387779e-17 
+primary tree absolute metric differences 4.440892e-16 1.665335e-16 3.469447e-17 
+primary ridge absolute metric differences 2.220446e-16 5.551115e-16 1.387779e-17 
+primary base absolute metric differences 0 1.387779e-17 1.387779e-17 
+TV_only tree absolute metric differences 4.440892e-16 1.665335e-16 3.469447e-17 
+TV_only ridge absolute metric differences 0 3.330669e-16 2.081668e-17 
+TV_only base absolute metric differences 0 1.387779e-17 1.387779e-17 
+          
+             0   1
+  high       0  12
+  low      205   0
+  moderate  73  10
+PASS: archived counts, event labels, matrix totals, dataset folds, training baseline, metrics, ridge averages, bootstrap and method totals.
+ridge joint calibration 7.337776 3.846524 
+tree joint calibration -0.2013849 0.8511744 
+PASS: joint calibration coefficients, alerts and high-band overlap with rank deficiency.
